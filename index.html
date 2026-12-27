@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Benlfakih — Portfolio Cyber & Réseaux</title>
+<meta name="description" content="Portfolio de Mohamed Benlfakih, élève-ingénieur Réseaux & Sécurité Informatique (ENIAD Berkane, promo 2027) : SOC, cybersécurité, réseaux, IA et blockchain.">
+<style>
+  :root{
+    --bg:#0b0f14; --bg2:#111722; --card:#151d2a; --border:#223047;
+    --txt:#e6edf7; --muted:#8fa3bf; --accent:#ff7a1a; --accent2:#2dd4bf;
+    --glow:rgba(255,122,26,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  nav .container{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+  nav .logo{font-weight:700;color:var(--txt);font-size:1.05rem}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{color:var(--muted);font-size:.95rem;font-weight:500}
+  nav ul a:hover{color:var(--accent);text-decoration:none}
+  .nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:8px;color:var(--txt);padding:6px 12px;cursor:pointer;font-size:1.1rem}
+
+  /* HERO */
+  header{padding:90px 0 70px;background:radial-gradient(ellipse at 20% -10%,rgba(255,122,26,.14),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(45,212,191,.10),transparent 50%)}
+  .badge{display:inline-block;background:var(--card);border:1px solid var(--border);color:var(--accent2);padding:6px 16px;border-radius:999px;font-size:.85rem;margin-bottom:22px}
+  h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;margin-bottom:14px}
+  h1 .hl{color:var(--accent)}
+  .subtitle{font-size:1.15rem;color:var(--muted);max-width:640px;margin-bottom:30px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:600;font-size:.98rem;transition:.2s;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#0b0f14}
+  .btn-primary:hover{background:#ff9140;transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 24px var(--glow)}
+  .btn-ghost{border-color:var(--border);color:var(--txt);background:var(--card)}
+  .btn-ghost:hover{border-color:var(--accent2);transform:translateY(-2px);text-decoration:none}
+  .stats{display:flex;gap:40px;margin-top:50px;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.9rem;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  /* SECTIONS */
+  section{padding:70px 0}
+  .sec-title{font-size:1.9rem;margin-bottom:8px}
+  .sec-title::before{content:"# ";color:var(--accent)}
+  .sec-sub{color:var(--muted);margin-bottom:36px;max-width:700px}
+
+  /* À PROPOS */
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+  .about-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px}
+  .about-card p{color:var(--muted);margin-bottom:14px}
+  .about-card p strong{color:var(--txt)}
+  .timeline{list-style:none}
+  .timeline li{padding:10px 0 10px 22px;border-left:2px solid var(--border);position:relative;color:var(--muted);font-size:.95rem}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  .timeline b{color:var(--txt);display:block}
+
+  /* COMPÉTENCES */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;transition:.2s}
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .skill-card h3{margin-bottom:14px;font-size:1.1rem}
+  .skill-card h3 .ico{margin-right:8px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--bg2);border:1px solid var(--border);color:var(--muted);font-size:.8rem;padding:5px 12px;border-radius:999px}
+  .tag.hot{border-color:var(--accent);color:var(--accent)}
+
+  /* PROJETS */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .project{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;display:flex;flex-direction:column;transition:.2s}
+  .project:hover{border-color:var(--accent2);transform:translateY(-5px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .project .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .project h3{font-size:1.12rem}
+  .project .lang{font-size:.75rem;color:var(--accent2);background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.3);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .project p{color:var(--muted);font-size:.92rem;flex:1;margin-bottom:16px}
+  .project .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .project .p-tags span{font-size:.73rem;color:var(--muted);background:var(--bg2);padding:3px 9px;border-radius:6px;border:1px solid var(--border)}
+  .project a.plink{font-weight:600;font-size:.9rem}
+  .p-metric{font-size:.85rem;color:var(--accent);margin-bottom:10px}
+
+  /* CERTIFS */
+  .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+  .cert{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:22px}
+  .cert h3{font-size:1.02rem;margin-bottom:6px}
+  .cert p{color:var(--muted);font-size:.9rem}
+  .cert .date{color:var(--accent2);font-size:.8rem;margin-top:8px;display:block}
+
+  /* CONTACT */
+  #contact .box{background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:18px;padding:48px 36px;text-align:center}
+  #contact h2{font-size:1.8rem;margin-bottom:12px}
+  #contact p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--border);padding:26px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+  @media(max-width:760px){
+    .about{grid-template-columns:1fr}
+    nav ul{display:none;position:absolute;top:58px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:18px 24px;gap:16px;border-bottom:1px solid var(--border)}
+    nav ul.open{display:flex}
+    .nav-toggle{display:block}
+    .stats{gap:26px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">M<span>.</span>Benlfakih</div>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <ul id="menu">
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <span class="badge">🔐 Ouvert aux PFE &amp; alternances — cybersécurité &amp; réseaux</span>
+    <h1>Mohamed Benlfakih,<br><span class="hl">ingénieur en devenir</span> cyber &amp; réseaux.</h1>
+    <p class="subtitle">Élève-ingénieur Réseaux &amp; Sécurité Informatique à l'ENIAD de Berkane (promo 2027). Je construis des SOC, je durcis des réseaux et je mets l'IA au service de la détection.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#projets">🚀 Voir mes projets</a>
+      <a class="btn btn-ghost" href="CV_Mohamed_Benlfakih.pdf" download>📄 Télécharger mon CV</a>
+      <a class="btn btn-ghost" href="https://github.com/mohamed200356" target="_blank" rel="noopener">🐙 GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>826 251</b><span>événements analysés (PFA FL)</span></div>
+      <div class="stat"><b>0,85</b><span>F1-score — détection AD</span></div>
+      <div class="stat"><b>33</b><span>tests automatisés (CertiChain)</span></div>
+      <div class="stat"><b>5</b><span>projets publiés</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="apropos">
+  <div class="container">
+    <h2 class="sec-title">À propos</h2>
+    <p class="sec-sub">Un parcours axé sur la défense : détecter, comprendre, contrer.</p>
+    <div class="about">
+      <div class="about-card">
+        <p><strong>Ce que je fais :</strong> je transforme des outils open source en chaînes de détection réelles — de l'alerte Wazuh enrichie par le renseignement de menace (MISP) jusqu'au cas traité dans TheHive et analysé par Cortex.</p>
+        <p><strong>Ce que j'ai appris :</strong> un réseau ne se sécurise pas que par des pare-feu. J'ai déployé l'authentification 802.1X (NPS/RADIUS + VLAN dynamique), analysé la vulnérabilité <strong>BlastRADIUS (CVE-2024-3596)</strong> et implémenté sa remédiation par <strong>RadSec</strong>.</p>
+        <p><strong>Ce que je cherche :</strong> un PFE ou une alternance où la sécurité a un impact mesurable — SOC, blue team, sécurité réseau ou des systèmes — au Maroc, en France ou au Canada.</p>
+        <p><strong>Hors écran :</strong> veille continue, CTF/TPs exigeants (NovaSec, Cisco NetAcad) et une curiosité intacte pour l'IA appliquée à la sécurité.</p>
+      </div>
+      <div class="about-card">
+        <ul class="timeline">
+          <li><b>2024 – 2027</b>Cycle Ingénieur — Réseaux &amp; Sécurité Informatique, ENIAD Berkane</li>
+          <li><b>Déc. 2026</b>Certification Cisco — Cybersecurity Defense Analyst Pathway</li>
+          <li><b>2025 – 2026</b>Mini-SOC Wazuh/MISP/TheHive + PFA Federated Learning</li>
+          <li><b>2026</b>Projets blockchain : CertiChain &amp; SecurePortfolio</li>
+          <li><b>2027</b>Recherche PFE cybersécurité / réseaux 👉</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="container">
+    <h2 class="sec-title">Compétences</h2>
+    <p class="sec-sub">Des outils éprouvés sur des labos complets, pas juste de la théorie.</p>
+    <div class="skills">
+      <div class="skill-card">
+        <h3><span class="ico">🛡️</span>Cybersécurité &amp; SOC</h3>
+        <div class="tags">
+          <span class="tag hot">Wazuh</span><span class="tag hot">MISP</span><span class="tag hot">TheHive</span><span class="tag hot">Cortex</span>
+          <span class="tag">MITRE ATT&amp;CK</span><span class="tag">CTI / OSINT</span><span class="tag">Wireshark</span><span class="tag">Kali Linux</span><span class="tag">BlastRADIUS → RadSec</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="ico">🌐</span>Réseaux &amp; Systèmes</h3>
+        <div class="tags">
+          <span class="tag hot">802.1X / NPS / RADIUS</span><span class="tag">Active Directory</span><span class="tag">AD CS (PKI)</span>
+          <span class="tag">VLAN dynamique</span><span class="tag">VMware</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">CLI Cisco</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="ico">🤖</span>IA &amp; Programmation</h3>
+        <div class="tags">
+          <span class="tag hot">Python</span><span class="tag">PyTorch</span><span class="tag">Flower (FL)</span><span class="tag">Scikit-learn</span>
+          <span class="tag">Solidity</span><span class="tag">Node.js</span><span class="tag">HTML / CSS</span><span class="tag">LaTeX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="container">
+    <h2 class="sec-title">Projets</h2>
+    <p class="sec-sub">Cinq projets publics, du SOC à la blockchain — chacun avec sa documentation.</p>
+    <div class="projects">
+
+      <div class="project">
+        <div class="p-head"><h3>🛡️ Mini-SOC Wazuh</h3><span class="lang">Python / Docker</span></div>
+        <p>Chaîne complète <strong>Wazuh → MISP → TheHive → Cortex</strong> : surveillance de fichiers (FIM), enrichissement par le renseignement de menace, gestion d'incident et analyse d'indicateurs (VirusTotal, MISP). Testé avec le fichier EICAR.</p>
+        <div class="p-metric">3 VMs · 3 règles de détection personnalisées</div>
+        <div class="p-tags"><span>Wazuh</span><span>MISP</span><span>TheHive</span><span>Cortex</span></div>
+        <a class="plink" href="https://github.com/mohamed200356/mini-soc-wazuh-misp-thehive-cortex" target="_blank" rel="noopener">Voir le repo →</a>
+      </div>
+
+      <div class="project">
+        <div class="p-head"><h3>🤖 PFA — Federated Learning</h3><span class="lang">Python</span></div>
+        <p>Détection d'attaques <strong>Active Directory</strong> par apprentissage fédéré sécurisé (Flower) : 9 classes MITRE ATT&amp;CK, 3 clients non-IID, agrégation SecAgg+, auth mTLS (AD CS) et RADIUS/NPS. Aucune donnée centralisée.</p>
+        <div class="p-metric">F1 = 0,85 sur 826 251 événements</div>
+        <div class="p-tags"><span>Flower</span><span>MITRE ATT&amp;CK</span><span>AD CS</span><span>RADIUS</span></div>
+        <a class="plink" href="https://github.com/mohamed200356/PFA-Federated-Learning-" target="_blank" rel="noopener">Voir le repo →</a>
+      </div>
+
+      <div class="project">
+        <div class="p-head"><h3>⛓️ CertiChain</h3><span class="lang">Solidity</span></div>
+        <p>DApp de <strong>délivrance et vérification décentralisées de diplômes</strong> : émission, publication, révocation, vérification en quelques secondes sans compte ni wallet. QR code pour scanner depuis un téléphone.</p>
+        <div class="p-metric">33 tests automatisés · scénario complet testé</div>
+        <div class="p-tags"><span>Solidity</span><span>Ethers.js</span><span>Hardhat</span><span>IPFS</span></div>
+        <a class="plink" href="https://github.com/mohamed200356/certichain" target="_blank" rel="noopener">Voir le repo →</a>
+      </div>
+
+      <div class="project">
+        <div class="p-head"><h3>🔒 SecurePortfolio</h3><span class="lang">Solidity / JS</span></div>
+        <p>Portfolio pro <strong>chiffré (AES-256-GCM)</strong> et ancré sur <strong>zkSync Era</strong> : CID + hash Keccak-256 on-chain, le candidat autorise ou révoque le recruteur, qui vérifie l'intégrité puis déchiffre.</p>
+        <div class="p-metric">Chiffrement AES-256-GCM + ancrage on-chain</div>
+        <div class="p-tags"><span>zkSync</span><span>IPFS/Pinata</span><span>Ethers.js</span><span>Node.js</span></div>
+        <a class="plink" href="https://github.com/mohamed200356/SecurePortfolio" target="_blank" rel="noopener">Voir le repo →</a>
+      </div>
+
+      <div class="project">
+        <div class="p-head"><h3>🔑 ECDH Crypto</h3><span class="lang">Python</span></div>
+        <p>Échange de clés <strong>ECDH (SECP256R1)</strong> puis chiffrement <strong>AES-256-GCM</strong> avec dérivation HKDF. Deux interfaces graphiques (Alice / Bob) communicant en temps réel par sockets.</p>
+        <div class="p-metric">Clé de session jamais transmise en clair</div>
+        <div class="p-tags"><span>ECDH</span><span>AES-GCM</span><span>HKDF</span><span>Tkinter</span></div>
+        <a class="plink" href="https://github.com/mohamed200356/mini_project_ECDH_crypto" target="_blank" rel="noopener">Voir le repo →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="container">
+    <h2 class="sec-title">Certifications &amp; formation</h2>
+    <p class="sec-sub">Des preuves vérifiables, pas juste des mots dans un CV.</p>
+    <div class="certs">
+      <div class="cert">
+        <h3>🏅 Cisco — Cybersecurity Defense Analyst Pathway</h3>
+        <p>Examen de fin de parcours Cisco Networking Academy : analyse, détection et défense — SOC, Wireshark, intrusion analysis.</p>
+        <span class="date">NetAcad · décembre 2026 · <a href="https://www.credly.com" target="_blank" rel="noopener">Voir sur Credly</a></span>
+      </div>
+      <div class="cert">
+        <h3>🎓 Cycle Ingénieur — Réseaux &amp; Sécurité Informatique</h3>
+        <p>ENIAD Berkane — École Nationale de l'Intelligence Artificielle et du Digital. Formation en cybersécurité, réseaux et intelligence artificielle.</p>
+        <span class="date">2024 – 2027 · Promotion 2027</span>
+      </div>
+      <div class="cert">
+        <h3>🧪 Projets &amp; TP exigeants</h3>
+        <p>TPs NovaSec (cybersécurité), TP blockchain, laboratoires Cisco NetAcad, PFA encadré avec rapport complet rédigé en LaTeX.</p>
+        <span class="date">2024 – 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="box">
+      <h2>Un PFE, une alternance, un projet ?</h2>
+      <p>Je suis disponible pour un PFE cybersécurité / réseaux (Maroc) ou une alternance (France / Canada). Réponse sous 24 h.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:benlfakihm@gmail.com">✉️ benlfakihm@gmail.com</a>
+        <a class="btn btn-ghost" href="https://github.com/mohamed200356" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a class="btn btn-ghost" href="CV_Mohamed_Benlfakih.pdf" download>📄 CV (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Mohamed Benlfakih — Portfolio construit avec ❤️ et du HTML vanilla · <a href="https://github.com/mohamed200356" target="_blank" rel="noopener">github.com/mohamed200356</a>
+</footer>
+
+</body>
+</html>
