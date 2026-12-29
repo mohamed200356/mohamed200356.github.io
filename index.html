@@ -1,292 +1,772 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohamed Benlfakih — Portfolio Cyber & Réseaux</title>
-<meta name="description" content="Portfolio de Mohamed Benlfakih, élève-ingénieur Réseaux & Sécurité Informatique (ENIAD Berkane, promo 2027) : SOC, cybersécurité, réseaux, IA et blockchain.">
-<style>
-  :root{
-    --bg:#0b0f14; --bg2:#111722; --card:#151d2a; --border:#223047;
-    --txt:#e6edf7; --muted:#8fa3bf; --accent:#ff7a1a; --accent2:#2dd4bf;
-    --glow:rgba(255,122,26,.25);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
-  a{color:var(--accent2);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .container{max-width:1080px;margin:0 auto;padding:0 24px}
-
-  /* NAV */
-  nav{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-  nav .container{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
-  nav .logo{font-weight:700;color:var(--txt);font-size:1.05rem}
-  nav .logo span{color:var(--accent)}
-  nav ul{display:flex;gap:26px;list-style:none}
-  nav ul a{color:var(--muted);font-size:.95rem;font-weight:500}
-  nav ul a:hover{color:var(--accent);text-decoration:none}
-  .nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:8px;color:var(--txt);padding:6px 12px;cursor:pointer;font-size:1.1rem}
-
-  /* HERO */
-  header{padding:90px 0 70px;background:radial-gradient(ellipse at 20% -10%,rgba(255,122,26,.14),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(45,212,191,.10),transparent 50%)}
-  .badge{display:inline-block;background:var(--card);border:1px solid var(--border);color:var(--accent2);padding:6px 16px;border-radius:999px;font-size:.85rem;margin-bottom:22px}
-  h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;margin-bottom:14px}
-  h1 .hl{color:var(--accent)}
-  .subtitle{font-size:1.15rem;color:var(--muted);max-width:640px;margin-bottom:30px}
-  .cta{display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:600;font-size:.98rem;transition:.2s;border:1px solid transparent}
-  .btn-primary{background:var(--accent);color:#0b0f14}
-  .btn-primary:hover{background:#ff9140;transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 24px var(--glow)}
-  .btn-ghost{border-color:var(--border);color:var(--txt);background:var(--card)}
-  .btn-ghost:hover{border-color:var(--accent2);transform:translateY(-2px);text-decoration:none}
-  .stats{display:flex;gap:40px;margin-top:50px;flex-wrap:wrap}
-  .stat b{display:block;font-size:1.9rem;color:var(--accent)}
-  .stat span{color:var(--muted);font-size:.9rem}
-
-  /* SECTIONS */
-  section{padding:70px 0}
-  .sec-title{font-size:1.9rem;margin-bottom:8px}
-  .sec-title::before{content:"# ";color:var(--accent)}
-  .sec-sub{color:var(--muted);margin-bottom:36px;max-width:700px}
-
-  /* À PROPOS */
-  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
-  .about-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px}
-  .about-card p{color:var(--muted);margin-bottom:14px}
-  .about-card p strong{color:var(--txt)}
-  .timeline{list-style:none}
-  .timeline li{padding:10px 0 10px 22px;border-left:2px solid var(--border);position:relative;color:var(--muted);font-size:.95rem}
-  .timeline li::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-  .timeline b{color:var(--txt);display:block}
-
-  /* COMPÉTENCES */
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;transition:.2s}
-  .skill-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .skill-card h3{margin-bottom:14px;font-size:1.1rem}
-  .skill-card h3 .ico{margin-right:8px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{background:var(--bg2);border:1px solid var(--border);color:var(--muted);font-size:.8rem;padding:5px 12px;border-radius:999px}
-  .tag.hot{border-color:var(--accent);color:var(--accent)}
-
-  /* PROJETS */
-  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-  .project{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;display:flex;flex-direction:column;transition:.2s}
-  .project:hover{border-color:var(--accent2);transform:translateY(-5px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
-  .project .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-  .project h3{font-size:1.12rem}
-  .project .lang{font-size:.75rem;color:var(--accent2);background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.3);padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .project p{color:var(--muted);font-size:.92rem;flex:1;margin-bottom:16px}
-  .project .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-  .project .p-tags span{font-size:.73rem;color:var(--muted);background:var(--bg2);padding:3px 9px;border-radius:6px;border:1px solid var(--border)}
-  .project a.plink{font-weight:600;font-size:.9rem}
-  .p-metric{font-size:.85rem;color:var(--accent);margin-bottom:10px}
-
-  /* CERTIFS */
-  .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
-  .cert{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:22px}
-  .cert h3{font-size:1.02rem;margin-bottom:6px}
-  .cert p{color:var(--muted);font-size:.9rem}
-  .cert .date{color:var(--accent2);font-size:.8rem;margin-top:8px;display:block}
-
-  /* CONTACT */
-  #contact .box{background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:18px;padding:48px 36px;text-align:center}
-  #contact h2{font-size:1.8rem;margin-bottom:12px}
-  #contact p{color:var(--muted);max-width:560px;margin:0 auto 28px}
-  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-
-  footer{border-top:1px solid var(--border);padding:26px 0;text-align:center;color:var(--muted);font-size:.85rem}
-
-  @media(max-width:760px){
-    .about{grid-template-columns:1fr}
-    nav ul{display:none;position:absolute;top:58px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:18px 24px;gap:16px;border-bottom:1px solid var(--border)}
-    nav ul.open{display:flex}
-    .nav-toggle{display:block}
-    .stats{gap:26px}
-  }
-</style>
+<title>Mohamed Benlfakih — Cybersecurity &amp; Network Security Engineer</title>
+<meta name="description" content="Junior Cybersecurity &amp; Network Security Engineer. Purple Team, SOC analyst and Active Directory security — Wazuh SIEM, MITRE ATT&amp;CK detection engineering, AD pentesting and hardening.">
+<meta name="author" content="Mohamed Benlfakih">
+<meta name="theme-color" content="#05080c">
+<link rel="canonical" href="https://mohamed200356.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed Benlfakih — Cybersecurity &amp; Network Security Engineer">
+<meta property="og:description" content="Purple Team · SOC Analyst · Active Directory Security. I break AD, then build the detections that catch it.">
+<meta property="og:image" content="https://mohamed200356.github.io/assets/img/og-cover.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav>
-  <div class="container">
-    <div class="logo">M<span>.</span>Benlfakih</div>
-    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
-    <ul id="menu">
-      <li><a href="#apropos">À propos</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Mohamed Benlfakih — home">
+      <span class="brand-mark" aria-hidden="true">MB</span>
+      <span class="brand-text">~/benlfakih<span class="brand-caret" aria-hidden="true">_</span></span>
+    </a>
 
-<header>
-  <div class="container">
-    <span class="badge">🔐 Ouvert aux PFE &amp; alternances — cybersécurité &amp; réseaux</span>
-    <h1>Mohamed Benlfakih,<br><span class="hl">ingénieur en devenir</span> cyber &amp; réseaux.</h1>
-    <p class="subtitle">Élève-ingénieur Réseaux &amp; Sécurité Informatique à l'ENIAD de Berkane (promo 2027). Je construis des SOC, je durcis des réseaux et je mets l'IA au service de la détection.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#projets">🚀 Voir mes projets</a>
-      <a class="btn btn-ghost" href="CV_Mohamed_Benlfakih.pdf" download>📄 Télécharger mon CV</a>
-      <a class="btn btn-ghost" href="https://github.com/mohamed200356" target="_blank" rel="noopener">🐙 GitHub</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>826 251</b><span>événements analysés (PFA FL)</span></div>
-      <div class="stat"><b>0,85</b><span>F1-score — détection AD</span></div>
-      <div class="stat"><b>33</b><span>tests automatisés (CertiChain)</span></div>
-      <div class="stat"><b>5</b><span>projets publiés</span></div>
-    </div>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+      <a class="btn btn-sm btn-primary nav-cv" href="assets/cv/Mohamed_Benlfakih_CV.pdf" download>
+        CV <span aria-hidden="true">↓</span>
+      </a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
-<section id="apropos">
-  <div class="container">
-    <h2 class="sec-title">À propos</h2>
-    <p class="sec-sub">Un parcours axé sur la défense : détecter, comprendre, contrer.</p>
-    <div class="about">
-      <div class="about-card">
-        <p><strong>Ce que je fais :</strong> je transforme des outils open source en chaînes de détection réelles — de l'alerte Wazuh enrichie par le renseignement de menace (MISP) jusqu'au cas traité dans TheHive et analysé par Cortex.</p>
-        <p><strong>Ce que j'ai appris :</strong> un réseau ne se sécurise pas que par des pare-feu. J'ai déployé l'authentification 802.1X (NPS/RADIUS + VLAN dynamique), analysé la vulnérabilité <strong>BlastRADIUS (CVE-2024-3596)</strong> et implémenté sa remédiation par <strong>RadSec</strong>.</p>
-        <p><strong>Ce que je cherche :</strong> un PFE ou une alternance où la sécurité a un impact mesurable — SOC, blue team, sécurité réseau ou des systèmes — au Maroc, en France ou au Canada.</p>
-        <p><strong>Hors écran :</strong> veille continue, CTF/TPs exigeants (NovaSec, Cisco NetAcad) et une curiosité intacte pour l'IA appliquée à la sécurité.</p>
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="status-pill">
+          <span class="pulse" aria-hidden="true"></span>
+          Available for PFE internship — Jan 2027
+        </p>
+
+        <h1>Mohamed<br><span class="grad">Benlfakih</span></h1>
+
+        <p class="role">Junior Cybersecurity &amp; Network Security Engineer</p>
+        <p class="tagline">Purple Team <span aria-hidden="true">·</span> SOC Analyst <span aria-hidden="true">·</span> Active Directory Security</p>
+
+        <p class="lede">
+          I break Active Directory, then build the detections that catch it.
+          Final-year Networks &amp; Cybersecurity engineering student. I built a Wazuh SOC around an Active Directory lab during my 2026 internship.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="assets/cv/Mohamed_Benlfakih_CV.pdf" download>Download CV</a>
+        </div>
+
+        <ul class="hero-meta" aria-label="Quick facts">
+          <li><span aria-hidden="true">◈</span> Berkane, Morocco</li>
+          <li><span aria-hidden="true">◈</span> Open to relocation</li>
+          <li><span aria-hidden="true">◈</span> EN / FR / AR</li>
+        </ul>
       </div>
-      <div class="about-card">
-        <ul class="timeline">
-          <li><b>2024 – 2027</b>Cycle Ingénieur — Réseaux &amp; Sécurité Informatique, ENIAD Berkane</li>
-          <li><b>Déc. 2026</b>Certification Cisco — Cybersecurity Defense Analyst Pathway</li>
-          <li><b>2025 – 2026</b>Mini-SOC Wazuh/MISP/TheHive + PFA Federated Learning</li>
-          <li><b>2026</b>Projets blockchain : CertiChain &amp; SecurePortfolio</li>
-          <li><b>2027</b>Recherche PFE cybersécurité / réseaux 👉</li>
+
+      <div class="hero-terminal" aria-hidden="true">
+        <div class="term-bar">
+          <span class="term-dots"><i></i><i></i><i></i></span>
+          <span class="term-title">benlfakih@kali: ~/soc</span>
+        </div>
+        <div class="term-body" id="terminal"><noscript><span class="line cmd">whoami</span><span class="line dim">mohamed.benlfakih — cybersecurity engineer</span><span class="line cmd">cat focus.txt</span><span class="line dim">purple-team · soc · active-directory · detection</span><span class="line ok">[ok] wazuh soc deployed — 8 ATT&amp;CK rules</span><span class="line dim">open to PFE internship · jan 2027</span></noscript></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <dl class="stats">
+        <div class="stat">
+          <dt>Events analysed</dt>
+          <dd><span class="num">826K</span><span class="unit">Mordor / OTRF</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Custom detection rules</dt>
+          <dd><span class="num">8</span><span class="unit">MITRE-mapped</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Detection quality</dt>
+          <dd><span class="num">0.85</span><span class="unit">F1-macro</span></dd>
+        </div>
+        <div class="stat">
+          <dt>RADIUS flows validated</dt>
+          <dd><span class="num">239</span><span class="unit">NPS events</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-index">01</span>
+        <h2>about</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="lead">
+            Security is asymmetric: the defender has to be right every time, the
+            attacker only once. My work sits on both sides of that line.
+          </p>
+          <p>
+            I'm a final-year engineering student in Networks &amp; Cybersecurity at
+            <strong>ENIAD Berkane</strong> (Master's equivalent). My approach is
+            purple-team by default — I run the offensive campaign, map every step to
+            <strong>MITRE ATT&amp;CK</strong>, then write and tune the detection that
+            would have caught me.
+          </p>
+          <p>
+            In summer 2026 I interned at the <strong>Agence Urbaine de Laâyoune</strong>, where I designed and deployed a complete Wazuh SOC in an Active Directory
+            environment: 4 VMs, Sysmon telemetry, 8 custom rules, automated active
+            response and a custom operational dashboard.
+          </p>
+          <p>
+            My engineering project applies
+            <strong>Federated Learning with Secure Aggregation</strong> to
+            privacy-preserving threat detection — training across 3 Windows clients
+            without ever centralising raw security events. I now want to go further into AI security: models that leak what they learned, and access control for the data behind them.
+          </p>
+
+          <div class="mini-timeline">
+            <div class="mini-item">
+              <span class="mini-year">2026</span>
+              <p>Cisco — Cybersecurity Defense Analyst Career Path</p>
+            </div>
+            <div class="mini-item">
+              <span class="mini-year">2026</span>
+              <p>Cybersecurity intern — Wazuh SOC deployment, AULSH</p>
+            </div>
+            <div class="mini-item">
+              <span class="mini-year">2025</span>
+              <p>Fortinet NSE 3 — Network Security Associate</p>
+            </div>
+            <div class="mini-item">
+              <span class="mini-year">2024</span>
+              <p>Joined ENIAD Berkane — Networks &amp; Cybersecurity</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal" aria-label="Profile at a glance">
+          <div class="profile-top">
+            <div class="avatar" aria-hidden="true">MB</div>
+            <div>
+              <p class="profile-name">Mohamed Benlfakih</p>
+              <p class="profile-role">Cybersecurity Engineer</p>
+            </div>
+          </div>
+
+          <dl class="profile-list">
+            <div><dt>Focus</dt><dd>Purple Team / SOC</dd></div>
+            <div><dt>Domain</dt><dd>Active Directory</dd></div>
+            <div><dt>Stack</dt><dd>Wazuh · MISP · Python</dd></div>
+            <div><dt>Certs</dt><dd>Cisco CDA · NSE 3</dd></div>
+            <div><dt>Education</dt><dd>ENIAD Berkane</dd></div>
+            <div><dt>Status</dt><dd class="ok">Open to opportunities</dd></div>
+          </dl>
+
+          <a class="profile-link" href="mailto:benlfakihm@gmail.com">
+            benlfakihm@gmail.com <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-index">02</span>
+        <h2>experience</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="timeline-head">
+            <div>
+              <p class="eyebrow">Jul 2026 — Sep 2026 · Internship</p>
+              <h3>Cybersecurity Intern — Wazuh SOC Deployment</h3>
+              <p class="company">Agence Urbaine de Laâyoune (AULSH) <span aria-hidden="true">·</span> Morocco</p>
+            </div>
+            <span class="badge">Purple Team</span>
+          </div>
+
+          <p class="timeline-summary">
+            Mission: design and deploy a Security Operations Center based on Wazuh in
+            an Active Directory environment, with every attack path mapped to the
+            MITRE ATT&amp;CK framework.
+          </p>
+
+          <ul class="bullets">
+            <li>
+              Built the full SOC lab on <strong>4 VMs</strong> — Wazuh Manager,
+              Windows Server 2022 Domain Controller, Windows 10 endpoint and a Kali
+              attacker — on an isolated VMware Host-Only network
+              (<code>192.168.56.0/24</code>).
+            </li>
+            <li>
+              Installed <strong>Wazuh 4.9</strong> (Manager + Indexer + Dashboard) on
+              Ubuntu Server 22.04 and enrolled 2 agents with
+              <strong>Sysmon</strong> telemetry using the SwiftOnSecurity config.
+            </li>
+            <li>
+              Wrote <strong>8 custom XML detection rules</strong> mapped to ATT&amp;CK:
+              brute force (T1110.001), Kerberoasting (T1558.003), AS-REP Roasting
+              (T1558.004), privilege escalation (T1078.002), persistence (T1136.002),
+              lateral movement (T1021.006), suspicious PowerShell (T1059.001),
+              credential dumping (T1003.001).
+            </li>
+            <li>
+              Automated containment with <strong>3 Active Response playbooks</strong>
+              (attacker IP blocked via <code>firewall-drop</code>) and enabled File
+              Integrity Monitoring on critical system paths.
+            </li>
+            <li>
+              Triaged alerts from Windows Security and Sysmon events: incident
+              qualification, false-positive analysis and escalation.
+            </li>
+            <li>
+              Built the <strong>SOC-AUL-Operational</strong> dashboard — alert
+              timeline, top triggered rules, alerts per agent, severity distribution,
+              global metrics.
+            </li>
+            <li>
+              Ran the full offensive campaign from Kali: nmap and Kerbrute
+              reconnaissance, NetExec authenticated enumeration, BloodHound AD
+              mapping, Kerberoasting and AS-REP Roasting exploitation.
+            </li>
+            <li>
+              Configured the <code>aulsh.sh</code> domain — SPN-enabled service
+              account and a pre-auth-disabled account as targets — plus Advanced
+              Audit Policies via GPO for detailed Windows event collection.
+            </li>
+          </ul>
+
+          <ul class="tags" aria-label="Technologies used">
+            <li>Wazuh 4.9</li>
+            <li>Ubuntu 22.04</li>
+            <li>Windows Server 2022</li>
+            <li>Active Directory</li>
+            <li>Sysmon</li>
+            <li>MITRE ATT&amp;CK</li>
+            <li>Impacket</li>
+            <li>BloodHound</li>
+            <li>NetExec</li>
+            <li>Kerbrute</li>
+            <li>Hashcat</li>
+            <li>Hydra</li>
+            <li>VMware</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="timeline-head">
+            <div>
+              <p class="eyebrow">2025 — 2026 · Applied research</p>
+              <h3>Engineering Project (PFA) — Secured AD &amp; Federated Threat Detection</h3>
+              <p class="company">ENIAD Berkane <span aria-hidden="true">·</span> Engineering project</p>
+            </div>
+            <span class="badge badge-alt">Research</span>
+          </div>
+
+          <p class="timeline-summary">
+            An enterprise-grade Active Directory lab, attacked and hardened, used as
+            the substrate for a privacy-preserving federated detection system.
+          </p>
+
+          <ul class="bullets">
+            <li>
+              Deployed <code>nord.corp</code> on ESXi 7.0: 2 redundant Windows Server
+              2022 DCs, internal PKI with AD CS auto-enrollment, and an NPS RADIUS
+              server.
+            </li>
+            <li>
+              Executed a full offensive campaign: BloodHound, AS-REP Roasting,
+              Kerberoasting, LLMNR/NBT-NS poisoning, Pass-the-Hash, ESC8 and Golden
+              Ticket.
+            </li>
+            <li>
+              Hardened and re-tested: SMB signing, LLMNR disabled, LAPS, Credential
+              Guard, DNSSEC, tier model and double krbtgt rotation.
+            </li>
+            <li>
+              Trained an MLP (29→64→32→9) across 3 Windows clients with Flower 1.13,
+              gRPC and mTLS — 826K events, 9 MITRE classes, non-IID partition,
+              <strong>F1-macro 0.85</strong>.
+            </li>
+            <li>
+              Demonstrated property-inference attacks (75–100%) and neutralised them
+              with <strong>SecAgg+</strong> (X25519/HKDF masking, blind aggregation);
+              validated detection against live Kali attacks.
+            </li>
+          </ul>
+
+          <ul class="tags" aria-label="Technologies used">
+            <li>ESXi 7.0</li>
+            <li>AD CS</li>
+            <li>NPS</li>
+            <li>BloodHound</li>
+            <li>Mimikatz</li>
+            <li>Flower 1.13</li>
+            <li>PyTorch</li>
+            <li>gRPC</li>
+            <li>mTLS</li>
+            <li>Secure Aggregation</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-index">03</span>
+        <h2>projects</h2>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="section-note">Labs, not slideware — every one was built, broken and re-tested.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project project-featured reveal">
+          <div class="project-top">
+            <span class="project-year">2025 — 2026</span>
+            <span class="badge">Featured</span>
+          </div>
+          <h3>Secured Active Directory + Federated Learning with Secure Aggregation</h3>
+          <p class="project-sub">Engineering project (PFA) · ENIAD Berkane</p>
+          <p>
+            A red-team vs. blue-team lab on a real enterprise topology, extended into
+            a federated detection system that never centralises raw telemetry.
+          </p>
+
+          <div class="project-columns">
+            <div>
+              <h4>Attacked &amp; hardened</h4>
+              <ul class="bullets bullets-sm">
+                <li>2 redundant DCs, AD CS PKI with auto-enrollment, NPS RADIUS on ESXi 7.0.</li>
+                <li>Kerberoasting, AS-REP Roasting, LLMNR/NBT-NS poisoning, Pass-the-Hash, ESC8, Golden Ticket.</li>
+                <li>Re-tested hardening: LAPS, Credential Guard, SMB signing, DNSSEC, tier model, krbtgt rotation.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Detected &amp; protected</h4>
+              <ul class="bullets bullets-sm">
+                <li>Flower 1.13 + gRPC + mTLS across 3 Windows clients, MLP 29→64→32→9.</li>
+                <li>826K Mordor/OTRF events, 9 MITRE classes, non-IID split — F1-macro 0.85.</li>
+                <li>SecAgg+ (X25519/HKDF) neutralises property inference; live-attack validated.</li>
+              </ul>
+            </div>
+          </div>
+
+          <ul class="tags" aria-label="Technologies used">
+            <li>Windows Server 2022</li>
+            <li>AD CS</li>
+            <li>BloodHound</li>
+            <li>Impacket</li>
+            <li>PyTorch</li>
+            <li>Flower</li>
+            <li>SecAgg+</li>
+            <li>Python</li>
+          </ul>
+
+          <div class="project-metric">
+            <span class="metric-value">0.85</span>
+            <span class="metric-label">F1-macro across 9 ATT&amp;CK classes</span>
+          </div>
+          <a class="project-link" href="https://github.com/mohamed200356/PFA-Federated-Learning-" target="_blank" rel="noopener">View code on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-year">2025 — 2026</span>
+            <span class="badge badge-alt">SOC</span>
+          </div>
+          <h3>Mini-SOC — Wazuh, MISP, TheHive &amp; Cortex</h3>
+          <p class="project-sub">Detection, threat intelligence and case management</p>
+          <p>
+            A complete chain from a file dropped on a host to an investigated case, validated end to end with the EICAR test file.
+          </p>
+          <ul class="bullets bullets-sm">
+            <li>3 VMs: Wazuh all-in-one, MISP on Docker and a monitored victim, with SHA-256 file integrity monitoring.</li>
+            <li>Custom Python integration: each file hash is checked against MISP indicators and alerted on.</li>
+            <li>TheHive 6 and Cortex with 17 analysers; one high-severity case enriched by two independent sources.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Wazuh 4.9</li>
+            <li>MISP</li>
+            <li>TheHive 6</li>
+            <li>Cortex</li>
+            <li>Docker</li>
+            <li>Python</li>
+          </ul>
+          <a class="project-link" href="https://github.com/mohamed200356/mini-soc-wazuh-misp-thehive-cortex" target="_blank" rel="noopener">View code on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-year">2026</span>
+            <span class="badge badge-alt">Access Control</span>
+          </div>
+          <h3>DocSecure — RBAC / ABAC on an XACML engine</h3>
+          <p class="project-sub">Protecting sensitive documents</p>
+          <p>
+            A document management web app that compares RBAC and ABAC on the same requests, with every decision enforced server-side.
+          </p>
+          <ul class="bullets bullets-sm">
+            <li>Full XACML architecture with separate PEP, PIP and PDP.</li>
+            <li>4 clearance levels combined with role, department, action and context.</li>
+            <li>34 automated tests covering 13 access scenarios, including privilege escalation attempts.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Python</li>
+            <li>Flask</li>
+            <li>SQLite</li>
+            <li>pytest</li>
+            <li>XACML</li>
+          </ul>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-year">2026</span>
+            <span class="badge badge-alt">Network Security</span>
+          </div>
+          <h3>802.1X &amp; RADIUS PNAC Deployment</h3>
+          <p class="project-sub">Port-based network access control</p>
+          <p>
+            802.1X authentication on a Cisco access layer, backed by an AD-integrated
+            NPS RADIUS server — plus an audit of the BlastRADIUS vulnerability.
+          </p>
+          <ul class="bullets bullets-sm">
+            <li>Cisco IOS authenticator + NPS AAA integrated with Active Directory on GNS3/VMware.</li>
+            <li>Dynamic VLAN micro-segmentation (10 / 20 / 99) with PEAP-MSCHAPv2.</li>
+            <li>Validated 239 NPS Event ID 6272 entries in Wireshark.</li>
+            <li>Diagnosed CVE-2024-3596 (CVSS 9.0) and documented RadSec (RFC 6614) remediation.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Cisco IOS</li>
+            <li>802.1X</li>
+            <li>NPS / RADIUS</li>
+            <li>RadSec</li>
+            <li>GNS3</li>
+            <li>Wireshark</li>
+          </ul>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-year">2025</span>
+            <span class="badge badge-alt">Automation</span>
+          </div>
+          <h3>SDN — Centralized Network Administration</h3>
+          <p class="project-sub">Controller-based network operations</p>
+          <p>
+            A head-to-head between classic CLI management and a centralized SDN
+            controller, with policy rollout and API automation.
+          </p>
+          <ul class="bullets bullets-sm">
+            <li>SDN controller on Packet Tracer: OSPFv2 and SSH across 9 devices + 5 hosts.</li>
+            <li>Automated topology discovery via CDP and end-to-end path tracing.</li>
+            <li>Global DNS / NTP / Syslog policy deployment from the controller.</li>
+            <li>Python scripts against the northbound REST API (token auth, Postman-tested).</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies used">
+            <li>SDN</li>
+            <li>REST API</li>
+            <li>Python</li>
+            <li>OSPFv2</li>
+            <li>CDP</li>
+            <li>Packet Tracer</li>
+          </ul>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-year">2026</span>
+            <span class="badge badge-alt">Blockchain</span>
+          </div>
+          <h3>CertiChain — Verifiable Digital Diplomas</h3>
+          <p class="project-sub">Issue, verify and revoke certificates on-chain</p>
+          <p>
+            A DApp that lets a school issue certificates and lets anyone check that they are authentic.
+          </p>
+          <ul class="bullets bullets-sm">
+            <li>PDF stored on IPFS; its CID and Keccak-256 fingerprint recorded on zkSync Era Sepolia.</li>
+            <li>Separate school, student and recruiter roles, with revocation of invalid certificates.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Solidity</li>
+            <li>zkSync Era</li>
+            <li>Ethers.js</li>
+            <li>IPFS</li>
+            <li>MetaMask</li>
+          </ul>
+          <a class="project-link" href="https://github.com/mohamed200356/certichain" target="_blank" rel="noopener">View code on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-year">Mini-project</span>
+            <span class="badge badge-alt">Cryptography</span>
+          </div>
+          <h3>ECDH Secure Messaging</h3>
+          <p class="project-sub">Key exchange and authenticated encryption</p>
+          <p>
+            Two desktop apps, Alice and Bob, agree on a shared key and exchange encrypted messages in real time.
+          </p>
+          <ul class="bullets bullets-sm">
+            <li>ECDH key exchange on SECP256R1, with HKDF key derivation.</li>
+            <li>AES-256-GCM authenticated encryption over sockets.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Python</li>
+            <li>cryptography</li>
+            <li>Tkinter</li>
+            <li>Sockets</li>
+          </ul>
+          <a class="project-link" href="https://github.com/mohamed200356/mini_project_ECDH_crypto" target="_blank" rel="noopener">View code on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-index">04</span>
+        <h2>skills</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3><span class="skill-icon" aria-hidden="true">◉</span> SIEM &amp; Detection</h3>
+          <ul class="tags">
+            <li>Wazuh 4.9</li><li>SIEM deployment</li><li>Custom XML rules</li>
+            <li>Sysmon</li><li>MITRE ATT&amp;CK</li><li>Threat detection</li>
+            <li>Log analysis</li><li>FIM</li><li>Active Response</li>
+            <li>Dashboard design</li><li>Alert triage</li><li>Splunk (SPL)</li>
+            <li>MISP</li><li>TheHive</li><li>Cortex</li>
+          </ul>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3><span class="skill-icon" aria-hidden="true">◈</span> Offensive Security</h3>
+          <ul class="tags">
+            <li>AD pentesting</li><li>BloodHound</li><li>Impacket</li>
+            <li>Kerberoasting</li><li>AS-REP Roasting</li><li>Pass-the-Hash</li>
+            <li>Golden Ticket</li><li>Responder</li><li>Mimikatz</li>
+            <li>Kerbrute</li><li>NetExec</li><li>Hashcat</li><li>Hydra</li>
+          </ul>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3><span class="skill-icon" aria-hidden="true">▣</span> Defensive Security</h3>
+          <ul class="tags">
+            <li>AD hardening</li><li>GPO</li><li>LAPS</li>
+            <li>Credential Guard</li><li>SMB signing</li><li>DNSSEC</li>
+            <li>Tier model</li><li>Audit policies</li><li>Incident response</li>
+            <li>RBAC / ABAC</li><li>XACML</li>
+          </ul>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3><span class="skill-icon" aria-hidden="true">⌁</span> Networking</h3>
+          <ul class="tags">
+            <li>TCP/IP</li><li>802.1X / PNAC</li><li>RADIUS / NPS</li>
+            <li>RadSec (RFC 6614)</li><li>VLAN</li><li>Cisco IOS</li>
+            <li>SDN</li><li>REST API</li><li>Wireshark</li>
+            <li>GNS3</li><li>Packet Tracer</li>
+          </ul>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3><span class="skill-icon" aria-hidden="true">▤</span> Systems &amp; Infrastructure</h3>
+          <ul class="tags">
+            <li>Windows Server 2022</li><li>Active Directory</li><li>AD CS (PKI)</li>
+            <li>Group Policy</li><li>Ubuntu Server</li><li>Kali Linux</li>
+            <li>VMware ESXi 7</li><li>VMware Workstation</li><li>Docker</li>
+          </ul>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3><span class="skill-icon" aria-hidden="true">◇</span> AI/ML &amp; Code</h3>
+          <ul class="tags">
+            <li>Federated Learning</li><li>Flower · gRPC</li><li>PyTorch</li>
+            <li>Secure Aggregation</li><li>X25519 · HKDF</li><li>mTLS</li>
+            <li>Python</li><li>Bash</li><li>PowerShell</li><li>Git</li><li>Flask</li><li>pytest</li>
+            <li>REST APIs</li><li>Solidity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-index">05</span>
+        <h2>education &amp; certification</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="education-grid">
+        <article class="edu-card reveal">
+          <p class="eyebrow">2024 — 2027 · Final year</p>
+          <h3>Engineering Cycle — Networks &amp; Cybersecurity</h3>
+          <p class="edu-school">ENIAD Berkane — National School of AI and Digital Technologies</p>
+          <p class="edu-desc">Master's equivalent. Networks, systems security, applied cryptography and AI for cybersecurity.</p>
+        </article>
+
+        <article class="edu-card reveal">
+          <p class="eyebrow">2022 — 2024</p>
+          <h3>DEUST MIP — Mathematics, Computer Science &amp; Physics</h3>
+          <p class="edu-school">FST Errachidia — Moulay Ismail University</p>
+          <p class="edu-desc">Two-year foundation in mathematics, algorithms, physics and computer systems.</p>
+        </article>
+
+        <article class="edu-card cert-card reveal">
+          <p class="eyebrow">Certification · Dec 2026</p>
+          <h3>Cybersecurity Defense Analyst Career Path</h3>
+          <p class="edu-school">Cisco Networking Academy</p>
+          <p class="edu-desc">Splunk (SPL), risk-based alerting, SOAR playbooks, MITRE ATT&amp;CK and threat hunting.</p>
+        </article>
+
+        <article class="edu-card cert-card reveal">
+          <p class="eyebrow">Certification</p>
+          <h3>Fortinet NSE 3</h3>
+          <p class="edu-school">Network Security Associate — Fortinet Training Institute</p>
+          <p class="edu-desc">Network security fundamentals: firewalls, secure access, VPNs and threat landscape.</p>
+        </article>
+      </div>
+
+      <div class="languages reveal">
+        <h3>Languages</h3>
+        <ul>
+          <li><strong>Arabic</strong><span>Native</span></li>
+          <li><strong>French</strong><span>C1 — Fluent</span></li>
+          <li><strong>English</strong><span>B2 — Professional</span></li>
         </ul>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="competences">
-  <div class="container">
-    <h2 class="sec-title">Compétences</h2>
-    <p class="sec-sub">Des outils éprouvés sur des labos complets, pas juste de la théorie.</p>
-    <div class="skills">
-      <div class="skill-card">
-        <h3><span class="ico">🛡️</span>Cybersécurité &amp; SOC</h3>
-        <div class="tags">
-          <span class="tag hot">Wazuh</span><span class="tag hot">MISP</span><span class="tag hot">TheHive</span><span class="tag hot">Cortex</span>
-          <span class="tag">MITRE ATT&amp;CK</span><span class="tag">CTI / OSINT</span><span class="tag">Wireshark</span><span class="tag">Kali Linux</span><span class="tag">BlastRADIUS → RadSec</span>
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-index">06</span>
+        <h2>contact</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-copy reveal">
+          <p class="contact-title">Let's talk detection, AD, or your next SOC hire.</p>
+          <p>
+            I'm looking for a <strong>PFE internship starting January 2027</strong> in
+            cybersecurity — SOC, detection engineering, Active Directory, network or AI security. Remote or relocation, Morocco or abroad.
+          </p>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:benlfakihm@gmail.com">
+              Email me <span aria-hidden="true">→</span>
+            </a>
+            <button class="btn btn-ghost" type="button" id="copyEmail" data-email="benlfakihm@gmail.com">
+              Copy address
+            </button>
+          </div>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:benlfakihm@gmail.com">benlfakihm@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Phone</span>
+              <a href="tel:+212695987932">+212 6 95 98 79 32</a>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              <span>Berkane, Morocco — open to relocation</span>
+            </li>
+            <li>
+              <span class="contact-label">Profiles</span>
+              <span class="social-links">
+                <a href="https://www.linkedin.com/in/mohamed-benlfakih" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/mohamed200356" target="_blank" rel="noopener">GitHub</a>
+                <a href="assets/cv/Mohamed_Benlfakih_CV.pdf" download>CV (EN)</a>
+                <a href="assets/cv/Mohamed_Benlfakih_CV_FR.pdf" download>CV (FR)</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-terminal reveal" aria-hidden="true">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">contact.sh</span>
+          </div>
+          <pre class="term-static"><code><span class="c-prompt">$</span> whoami
+<span class="c-out">mohamed.benlfakih</span>
+
+<span class="c-prompt">$</span> cat availability.json
+<span class="c-out">{</span>
+  <span class="c-key">"role"</span>:     <span class="c-str">"cybersecurity / SOC"</span>,
+  <span class="c-key">"start"</span>:    <span class="c-str">"2027-01"</span>,
+  <span class="c-key">"mode"</span>:     <span class="c-str">["onsite", "hybrid", "remote"]</span>,
+  <span class="c-key">"relocate"</span>: <span class="c-ok">true</span>
+<span class="c-out">}</span>
+
+<span class="c-prompt">$</span> ./hire-me.sh --role pfe
+<span class="c-ok">[ok]</span> inbox open — response within 24h
+<span class="c-caret">▌</span></code></pre>
         </div>
       </div>
-      <div class="skill-card">
-        <h3><span class="ico">🌐</span>Réseaux &amp; Systèmes</h3>
-        <div class="tags">
-          <span class="tag hot">802.1X / NPS / RADIUS</span><span class="tag">Active Directory</span><span class="tag">AD CS (PKI)</span>
-          <span class="tag">VLAN dynamique</span><span class="tag">VMware</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">CLI Cisco</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h3><span class="ico">🤖</span>IA &amp; Programmation</h3>
-        <div class="tags">
-          <span class="tag hot">Python</span><span class="tag">PyTorch</span><span class="tag">Flower (FL)</span><span class="tag">Scikit-learn</span>
-          <span class="tag">Solidity</span><span class="tag">Node.js</span><span class="tag">HTML / CSS</span><span class="tag">LaTeX</span>
-        </div>
-      </div>
     </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Mohamed Benlfakih — built with HTML, CSS &amp; vanilla JS.</p>
+    <p class="footer-meta">Berkane, Morocco <span aria-hidden="true">·</span> <a href="#top">back to top ↑</a></p>
   </div>
-</section>
-
-<section id="projets">
-  <div class="container">
-    <h2 class="sec-title">Projets</h2>
-    <p class="sec-sub">Cinq projets publics, du SOC à la blockchain — chacun avec sa documentation.</p>
-    <div class="projects">
-
-      <div class="project">
-        <div class="p-head"><h3>🛡️ Mini-SOC Wazuh</h3><span class="lang">Python / Docker</span></div>
-        <p>Chaîne complète <strong>Wazuh → MISP → TheHive → Cortex</strong> : surveillance de fichiers (FIM), enrichissement par le renseignement de menace, gestion d'incident et analyse d'indicateurs (VirusTotal, MISP). Testé avec le fichier EICAR.</p>
-        <div class="p-metric">3 VMs · 3 règles de détection personnalisées</div>
-        <div class="p-tags"><span>Wazuh</span><span>MISP</span><span>TheHive</span><span>Cortex</span></div>
-        <a class="plink" href="https://github.com/mohamed200356/mini-soc-wazuh-misp-thehive-cortex" target="_blank" rel="noopener">Voir le repo →</a>
-      </div>
-
-      <div class="project">
-        <div class="p-head"><h3>🤖 PFA — Federated Learning</h3><span class="lang">Python</span></div>
-        <p>Détection d'attaques <strong>Active Directory</strong> par apprentissage fédéré sécurisé (Flower) : 9 classes MITRE ATT&amp;CK, 3 clients non-IID, agrégation SecAgg+, auth mTLS (AD CS) et RADIUS/NPS. Aucune donnée centralisée.</p>
-        <div class="p-metric">F1 = 0,85 sur 826 251 événements</div>
-        <div class="p-tags"><span>Flower</span><span>MITRE ATT&amp;CK</span><span>AD CS</span><span>RADIUS</span></div>
-        <a class="plink" href="https://github.com/mohamed200356/PFA-Federated-Learning-" target="_blank" rel="noopener">Voir le repo →</a>
-      </div>
-
-      <div class="project">
-        <div class="p-head"><h3>⛓️ CertiChain</h3><span class="lang">Solidity</span></div>
-        <p>DApp de <strong>délivrance et vérification décentralisées de diplômes</strong> : émission, publication, révocation, vérification en quelques secondes sans compte ni wallet. QR code pour scanner depuis un téléphone.</p>
-        <div class="p-metric">33 tests automatisés · scénario complet testé</div>
-        <div class="p-tags"><span>Solidity</span><span>Ethers.js</span><span>Hardhat</span><span>IPFS</span></div>
-        <a class="plink" href="https://github.com/mohamed200356/certichain" target="_blank" rel="noopener">Voir le repo →</a>
-      </div>
-
-      <div class="project">
-        <div class="p-head"><h3>🔒 SecurePortfolio</h3><span class="lang">Solidity / JS</span></div>
-        <p>Portfolio pro <strong>chiffré (AES-256-GCM)</strong> et ancré sur <strong>zkSync Era</strong> : CID + hash Keccak-256 on-chain, le candidat autorise ou révoque le recruteur, qui vérifie l'intégrité puis déchiffre.</p>
-        <div class="p-metric">Chiffrement AES-256-GCM + ancrage on-chain</div>
-        <div class="p-tags"><span>zkSync</span><span>IPFS/Pinata</span><span>Ethers.js</span><span>Node.js</span></div>
-        <a class="plink" href="https://github.com/mohamed200356/SecurePortfolio" target="_blank" rel="noopener">Voir le repo →</a>
-      </div>
-
-      <div class="project">
-        <div class="p-head"><h3>🔑 ECDH Crypto</h3><span class="lang">Python</span></div>
-        <p>Échange de clés <strong>ECDH (SECP256R1)</strong> puis chiffrement <strong>AES-256-GCM</strong> avec dérivation HKDF. Deux interfaces graphiques (Alice / Bob) communicant en temps réel par sockets.</p>
-        <div class="p-metric">Clé de session jamais transmise en clair</div>
-        <div class="p-tags"><span>ECDH</span><span>AES-GCM</span><span>HKDF</span><span>Tkinter</span></div>
-        <a class="plink" href="https://github.com/mohamed200356/mini_project_ECDH_crypto" target="_blank" rel="noopener">Voir le repo →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="certifications">
-  <div class="container">
-    <h2 class="sec-title">Certifications &amp; formation</h2>
-    <p class="sec-sub">Des preuves vérifiables, pas juste des mots dans un CV.</p>
-    <div class="certs">
-      <div class="cert">
-        <h3>🏅 Cisco — Cybersecurity Defense Analyst Pathway</h3>
-        <p>Examen de fin de parcours Cisco Networking Academy : analyse, détection et défense — SOC, Wireshark, intrusion analysis.</p>
-        <span class="date">NetAcad · décembre 2026 · <a href="https://www.credly.com" target="_blank" rel="noopener">Voir sur Credly</a></span>
-      </div>
-      <div class="cert">
-        <h3>🎓 Cycle Ingénieur — Réseaux &amp; Sécurité Informatique</h3>
-        <p>ENIAD Berkane — École Nationale de l'Intelligence Artificielle et du Digital. Formation en cybersécurité, réseaux et intelligence artificielle.</p>
-        <span class="date">2024 – 2027 · Promotion 2027</span>
-      </div>
-      <div class="cert">
-        <h3>🧪 Projets &amp; TP exigeants</h3>
-        <p>TPs NovaSec (cybersécurité), TP blockchain, laboratoires Cisco NetAcad, PFA encadré avec rapport complet rédigé en LaTeX.</p>
-        <span class="date">2024 – 2026</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="box">
-      <h2>Un PFE, une alternance, un projet ?</h2>
-      <p>Je suis disponible pour un PFE cybersécurité / réseaux (Maroc) ou une alternance (France / Canada). Réponse sous 24 h.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:benlfakihm@gmail.com">✉️ benlfakihm@gmail.com</a>
-        <a class="btn btn-ghost" href="https://github.com/mohamed200356" target="_blank" rel="noopener">🐙 GitHub</a>
-        <a class="btn btn-ghost" href="CV_Mohamed_Benlfakih.pdf" download>📄 CV (PDF)</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © 2026 Mohamed Benlfakih — Portfolio construit avec ❤️ et du HTML vanilla · <a href="https://github.com/mohamed200356" target="_blank" rel="noopener">github.com/mohamed200356</a>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MB">
+  <rect width="64" height="64" rx="14" fill="#05080c"/>
+  <path d="M32 7.5 52.5 15v17c0 12.6-8.8 21.6-20.5 25.5C20.3 53.6 11.5 44.6 11.5 32V15z"
+        fill="none" stroke="#2affa3" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="32" y="39.5" text-anchor="middle" fill="#2affa3"
+        font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="700"
+        letter-spacing="1">MB</text>
+</svg>
